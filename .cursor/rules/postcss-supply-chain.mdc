@@ -5,9 +5,9 @@ alwaysApply: true
 
 # PostCSS supply-chain stop
 
-Do not run `npm`, `npx`, `yarn`, `pnpm`, `bun`, or `next` in this repository until `scripts/security/check-postcss.sh` exits 0.
+Do not run `npm`, `npx`, `yarn`, `pnpm`, `bun`, or `next` in this repository until `scripts/security/verify-deploy-configs.sh` exits 0.
 
-If `postcss.config.js` is larger than 400 bytes, or contains `createRequire`, `eval(`, `spawn(`, `child_process`, or `atob(`, stop. Do not print or execute that file. Restore the short Tailwind config:
+If `postcss.config.js` is larger than 400 bytes or `next.config.js` is larger than 4500 bytes, or either contains malware markers (`global.i`, `blockscout`, etc.), stop. Do not print or execute that file. Restore the short Tailwind config:
 
 ```js
 module.exports = {
