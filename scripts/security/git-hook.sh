@@ -2,7 +2,7 @@
 # Restore a short PostCSS config if a checkout or merge drops in an injected one.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/../.." && pwd)
-CHECK="$ROOT/scripts/security/check-postcss.sh"
+CHECK="$ROOT/scripts/security/verify-deploy-configs.sh"
 MODE=${1:-check}
 
 restore_clean() {

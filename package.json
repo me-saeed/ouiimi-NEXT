@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "verify-configs": "sh scripts/security/verify-deploy-configs.sh",
+    "predev": "npm run verify-configs",
+    "prebuild": "npm run verify-configs",
+    "prestart": "npm run verify-configs",
+    "postinstall": "sh scripts/security/verify-deploy-configs.sh",
     "dev": "node init && next dev",
     "dev:mobile": "node init && next dev -H 0.0.0.0",
     "build": "node init && next build",

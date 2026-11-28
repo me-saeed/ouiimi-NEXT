@@ -29,6 +29,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Block infected config files
+        run: sh scripts/security/verify-deploy-configs.sh
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -70,6 +73,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Block infected config files
+        run: sh scripts/security/verify-deploy-configs.sh
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -107,6 +113,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Block infected config files
+        run: sh scripts/security/verify-deploy-configs.sh
 
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.9.0
@@ -224,6 +233,12 @@ jobs:
             cd "$APP_PATH"
             tar -xzf /tmp/deploy.tar.gz
             rm /tmp/deploy.tar.gz
+
+            echo "Scanning configs before npm (abort deploy if infected)..."
+            if ! sh "$APP_PATH/scripts/security/verify-deploy-configs.sh"; then
+              echo "❌ Deploy aborted: postcss/next config failed malware scan"
+              exit 1
+            fi
 
             # Force uploads to point to shared persistent folder (never deleted by deploy)
             rm -rf "$APP_PATH/uploads" 2>/dev/null || true
